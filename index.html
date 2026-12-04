@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="theme-color" content="#1565c0">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./style.css"
+    <title>Agenda Escolar</title>
+</head>
+<body>
+    <header>
+        <h1>Agenda Escolar</h1>
+        <p>Minha PWA</p>
+    </header>
+    <MAIN>
+        <section>
+            <h2>Nova Tarefa</h2>
+            <form id="form-tarefa">
+                <label for="tarefa">Tarefa</label>
+                <input type="text" id="tarefa" placeholder="Digite uma tarefa" required>
+                <button type="submit">Adicionar</button>
+            </form>
+        </section>
+        <section>
+            <h2>Minhas Tarefas</h2>
+            <ul id="lista-tarefa"></ul>
+        </section>
+    </MAIN>
+
+    <footer> <p>Agenda Escolar -PWA</p></footer>
+    <script src="./db.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
