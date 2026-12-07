@@ -1,4 +1,3 @@
-
 const CACHE_NAME = "verdelar-v2";
 
 const ARQUIVOS = [
