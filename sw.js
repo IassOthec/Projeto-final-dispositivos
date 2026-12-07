@@ -1,4 +1,5 @@
-const CACHE_NAME = "verdelar-v1";
+
+const CACHE_NAME = "verdelar-v2";
 
 const ARQUIVOS = [
     "./",
@@ -9,7 +10,7 @@ const ARQUIVOS = [
     "./diario.html",
     "./style.css",
     "./app.js",
-    "./manifest.json"
+    "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
@@ -22,11 +23,13 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys().then(chaves => Promise.all(
-            chaves
-                .filter(chave => chave !== CACHE_NAME)
-                .map(chave => caches.delete(chave))
-        )).then(() => self.clients.claim())
+        caches.keys()
+            .then(chaves => Promise.all(
+                chaves
+                    .filter(chave => chave !== CACHE_NAME)
+                    .map(chave => caches.delete(chave))
+            ))
+            .then(() => self.clients.claim())
     );
 });
 
@@ -37,21 +40,23 @@ self.addEventListener("fetch", event => {
         caches.match(event.request).then(cached => {
             if (cached) return cached;
 
-            return fetch(event.request).then(resposta => {
-                if (resposta && resposta.ok) {
-                    const copia = resposta.clone();
+            return fetch(event.request)
+                .then(resposta => {
+                    if (resposta && resposta.ok) {
+                        const copia = resposta.clone();
 
-                    caches.open(CACHE_NAME).then(cache => {
-                        cache.put(event.request, copia);
-                    });
-                }
+                        caches.open(CACHE_NAME).then(cache => {
+                            cache.put(event.request, copia);
+                        });
+                    }
 
-                return resposta;
-            });
-        }).catch(() => {
-            if (event.request.mode === "navigate") {
-                return caches.match("./index.html");
-            }
+                    return resposta;
+                })
+                .catch(() => {
+                    if (event.request.mode === "navigate") {
+                        return caches.match("./index.html");
+                    }
+                });
         })
     );
 });
