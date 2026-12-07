@@ -130,6 +130,75 @@ function escapar(valor) {
     })[caractere]);
 }
 
+
+function editarPlanta(id) {
+    const plantas = ler(CHAVES.plantas);
+
+    const indice = plantas.findIndex(planta => planta.id === id);
+
+    if (indice === -1) {
+        mostrarMensagem("Planta não encontrada.");
+        return;
+    }
+
+    const planta = plantas[indice];
+
+    const nome = prompt("Nome da planta:", planta.nome);
+    if (nome === null) return;
+
+    const especie = prompt("Espécie da planta:", planta.especie);
+    if (especie === null) return;
+
+    const frequenciaTexto = prompt(
+        "A cada quantos dias deseja regar?",
+        String(planta.frequencia)
+    );
+    if (frequenciaTexto === null) return;
+
+    const luz = prompt(
+        "Informação de iluminação:",
+        planta.luz || ""
+    );
+    if (luz === null) return;
+
+    const observacoes = prompt(
+        "Observações sobre os cuidados:",
+        planta.observacoes || ""
+    );
+    if (observacoes === null) return;
+
+    const frequencia = Number(frequenciaTexto);
+
+    if (
+        !nome.trim() ||
+        !especie.trim() ||
+        !Number.isInteger(frequencia) ||
+        frequencia < 1
+    ) {
+        mostrarMensagem("Preencha os dados corretamente. A frequência deve ser um número inteiro maior que zero.");
+        return;
+    }
+
+    plantas[indice] = {
+        ...planta,
+        nome: nome.trim(),
+        especie: especie.trim(),
+        frequencia: frequencia,
+        luz: luz.trim(),
+        observacoes: observacoes.trim()
+    };
+
+    salvar(CHAVES.plantas, plantas);
+
+    listarPlantas();
+    carregarOpcoesPlantas();
+    listarTarefas();
+    listarDiario();
+
+    mostrarMensagem("Planta atualizada com sucesso!");
+}
+
+
 function excluirPlanta(id) {
     const confirmar = confirm(
         "Tem certeza de que deseja excluir esta planta? Os registros associados também serão excluídos."
