@@ -111,10 +111,11 @@ function listarPlantas() {
             <p><strong>Rega:</strong> A cada ${planta.frequencia} dia(s)</p>
             <p><strong>Iluminação:</strong> ${escapar(planta.luz)}</p>
             <p><strong>Observações:</strong> ${escapar(planta.observacoes || "Nenhuma")}</p>
-            <div class="acoes">
-                <button onclick="agendarRega('${planta.id}')">Agendar rega</button>
-                <button class="excluir" onclick="excluirPlanta('${planta.id}')">Excluir planta</button>
-            </div>
+           <div class="acoes">
+    <button onclick="editarPlanta('${planta.id}')">Editar</button>
+    <button onclick="agendarRega('${planta.id}')">Agendar rega</button>
+    <button class="excluir" onclick="excluirPlanta('${planta.id}')">Excluir planta</button>
+</div>
         </article>
     `).join("");
 }
