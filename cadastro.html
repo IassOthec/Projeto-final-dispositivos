@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#286b45">
+    <title>VerdeLar - Cadastro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 VerdeLar</h1>
+    <p>Cadastro de plantas</p>
+</header>
+
+<nav>
+    <a href="index.html">Início</a>
+    <a class="ativo" href="cadastro.html">Cadastrar</a>
+    <a href="plantas.html">Minhas plantas</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="diario.html">Diário</a>
+</nav>
+
+<main>
+    <section class="card">
+        <h2>Adicionar nova planta</h2>
+        <p>Informe os dados para registrar uma planta.</p>
+        <br>
+
+        <form onsubmit="cadastrarPlanta(event)">
+            <label for="nome">Nome da planta *</label>
+            <input id="nome" type="text" placeholder="Ex.: Minha samambaia" required>
+
+            <label for="especie">Espécie *</label>
+            <input id="especie" type="text" placeholder="Ex.: Samambaia" required>
+
+            <label for="frequencia">Frequência de rega (dias) *</label>
+            <input id="frequencia" type="number" min="1" placeholder="Ex.: 3" required>
+
+            <label for="luz">Iluminação</label>
+            <select id="luz">
+                <option>Sol direto</option>
+                <option>Luz indireta</option>
+                <option>Meia-sombra</option>
+                <option>Sombra</option>
+            </select>
+
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" placeholder="Informações sobre sua planta..."></textarea>
+
+            <label for="foto">Foto da planta (opcional)</label>
+            <input id="foto" type="file" accept="image/*" capture="environment">
+
+            <button type="submit">Salvar planta</button>
+        </form>
+    </section>
+</main>
+
+<footer>VerdeLar © 2026</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

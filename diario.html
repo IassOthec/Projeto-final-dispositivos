@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#286b45">
+    <title>VerdeLar - Diário</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 VerdeLar</h1>
+    <p>Diário de cuidados</p>
+</header>
+
+<nav>
+    <a href="index.html">Início</a>
+    <a href="cadastro.html">Cadastrar</a>
+    <a href="plantas.html">Minhas plantas</a>
+    <a href="agenda.html">Agenda</a>
+    <a class="ativo" href="diario.html">Diário</a>
+</nav>
+
+<main>
+    <section class="card">
+        <h2>Novo registro</h2>
+        <p>Registre os cuidados e observações sobre suas plantas.</p>
+        <br>
+
+        <form onsubmit="adicionarDiario(event)">
+            <label for="plantaDiario">Planta</label>
+            <select id="plantaDiario" required>
+                <option value="">Selecione uma planta</option>
+            </select>
+
+            <label for="tipoDiario">Tipo de registro</label>
+            <select id="tipoDiario">
+                <option>Rega realizada</option>
+                <option>Adubação realizada</option>
+                <option>Poda realizada</option>
+                <option>Observação</option>
+                <option>Desenvolvimento</option>
+            </select>
+
+            <label for="descricaoDiario">Descrição</label>
+            <textarea id="descricaoDiario" placeholder="Descreva o que aconteceu..." required></textarea>
+
+            <button type="submit">Salvar registro</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Histórico de cuidados</h2>
+        <div id="listaDiario"></div>
+    </section>
+</main>
+
+<footer>VerdeLar © 2026</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

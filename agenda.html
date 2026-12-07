@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#286b45">
+    <title>VerdeLar - Agenda</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 VerdeLar</h1>
+    <p>Agenda de cuidados</p>
+</header>
+
+<nav>
+    <a href="index.html">Início</a>
+    <a href="cadastro.html">Cadastrar</a>
+    <a href="plantas.html">Minhas plantas</a>
+    <a class="ativo" href="agenda.html">Agenda</a>
+    <a href="diario.html">Diário</a>
+</nav>
+
+<main>
+    <section class="card">
+        <h2>Adicionar cuidado</h2>
+
+        <form onsubmit="adicionarTarefa(event)">
+            <label for="plantaTarefa">Planta</label>
+            <select id="plantaTarefa" required>
+                <option value="">Selecione uma planta</option>
+            </select>
+
+            <label for="tipoTarefa">Tipo de cuidado</label>
+            <select id="tipoTarefa" required>
+                <option value="Regar">Regar</option>
+                <option value="Adubar">Adubar</option>
+                <option value="Podar">Podar</option>
+                <option value="Verificar folhas">Verificar folhas</option>
+                <option value="Replantar">Replantar</option>
+            </select>
+
+            <label for="dataTarefa">Data</label>
+            <input id="dataTarefa" type="date" required>
+
+            <button type="submit">Adicionar à agenda</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Meus cuidados</h2>
+        <div id="listaTarefas"></div>
+    </section>
+
+    <section class="card">
+        <h2>Notificações</h2>
+        <p>Ative as notificações para receber avisos enquanto o aplicativo estiver aberto.</p>
+        <br>
+        <button onclick="ativarNotificacoes()">Ativar notificações</button>
+    </section>
+</main>
+
+<footer>VerdeLar © 2026</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

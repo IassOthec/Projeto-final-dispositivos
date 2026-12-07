@@ -1,98 +1,57 @@
-const CACHE_NAME = "agenda-v3";
+const CACHE_NAME = "verdelar-v1";
 
-const SHELL = [
+const ARQUIVOS = [
     "./",
     "./index.html",
-    "./offline.html",
+    "./cadastro.html",
+    "./plantas.html",
+    "./agenda.html",
+    "./diario.html",
     "./style.css",
     "./app.js",
-    "./manifest.json",
-    "/.icons/icon-192.png",
-    "./icons/icon-512.png",
+    "./manifest.json"
 ];
 
 self.addEventListener("install", event => {
-    event.waitUntil(CACHE_NAME)
-    .then(cache => cache.addAll(SHELL))
-
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(ARQUIVOS))
+            .then(() => self.skipWaiting())
+    );
 });
 
-self.addEventListener("active", event => [
+self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys().then(nomes => {
-            return Promise.all(
-                nomes
-                .filter(nome => nome !== CACHE_NAME)
-                .map(nome => caches.delete)
-            );
+        caches.keys().then(chaves => Promise.all(
+            chaves
+                .filter(chave => chave !== CACHE_NAME)
+                .map(chave => caches.delete(chave))
+        )).then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener("fetch", event => {
+    if (event.request.method !== "GET") return;
+
+    event.respondWith(
+        caches.match(event.request).then(cached => {
+            if (cached) return cached;
+
+            return fetch(event.request).then(resposta => {
+                if (resposta && resposta.ok) {
+                    const copia = resposta.clone();
+
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(event.request, copia);
+                    });
+                }
+
+                return resposta;
+            });
+        }).catch(() => {
+            if (event.request.mode === "navigate") {
+                return caches.match("./index.html");
+            }
         })
-    )
-])
-
-function cachesFirst(request) {
-    return caches.match(request).then(reposta => {
-        if (resposta) {
-            return resposta;
-        }
-        return fetch(request).then(respostaRede => {
-            const copia = respostaRede.clone();
-            caches.open(CACHES_NAME)
-            .then(cache => cache.put(request, copia));
-            return respostaRede;
-
-        });
-
-    });
-}
-
-function networkFirst(request) {
-    return fetch(request) 
-    .then(respostaRede => {
-        const copia = respostaRede.clone();
-        caches.open(CACHE_NAME)
-        .then(cache => cache.put(request, copia));
-        return respostaRede;
-
-    })
-    .catch(() => caches.match(request));
-
-}
-function staleWhileRevalidate(request) {
-    return caches.open(CACHE_NAME).then(caches => {
-        return cache.match(request). then(respostaCache => {
-            const buscaRede = fetch(request)
-            .then(respostaRede => {
-                cache.put(request, respostaRede.clone());
-                return respostaRede;
-
-            })
-            .catch(() => respostaCache);
-            return respostaCache || buscarRede;
-
-        });
-    });
-
-    self.addEventListener("fetch", event => {
-        const req = event.request;
-        const url = new URL(req.url);
-
-        if (req.method !== "GET") return;
-         
-
-        if (url.pathname.endsWith("/dados.json")){
-            event.respondWith(networkFirst(req));
-            
-        }
-        else if (url.pathname.includes("/img/")){
-            event.respondWitch(staleWhileRevalidate(req));
-
-        } else if (req.mode === "navigate") {
-            event.respondWitch(cacheFirst(req)
-            .catch(() => caches.match("./offline.html")));
-
-        } else {
-            event.respondWitch(cacheFirst(req));
-        }
-
-    });
-}
+    );
+});
